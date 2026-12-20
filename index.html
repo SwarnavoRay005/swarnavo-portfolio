@@ -4,76 +4,89 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+    <!-- Early theme and animation setup -->
     <script>
       document.documentElement.classList.add("js");
 
-      // Apply a saved theme choice before the page paints, so it never flashes the wrong colors
+      // Apply saved theme before page paint
       try {
         var saved = localStorage.getItem("theme");
+
         if (saved === "light" || saved === "dark") {
           document.documentElement.setAttribute("data-theme", saved);
         }
       } catch (e) {}
 
-      // Hero intro: the hero stays hidden only until GSAP is ready.
-      // If anything is slow or fails, it is shown after 2.5 seconds anyway.
+      // Hero intro fallback
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.documentElement.classList.add("hero-intro");
+
         setTimeout(function () {
           document.documentElement.classList.remove("hero-intro");
         }, 2500);
       }
     </script>
 
+    <!-- SEO -->
     <title>Swarnavo Ray | Full Stack Developer and QA Automation</title>
 
     <meta
       name="description"
       content="Swarnavo Ray is a full-stack developer and QA automation engineer building MERN stack web apps and AI-powered tools with a focus on software quality."
     />
+
     <meta name="author" content="Swarnavo Ray" />
+
     <link rel="canonical" href="https://swarnavoray005.github.io/portfolio/" />
 
-    <!-- Colors the browser bar on phones -->
+    <!-- Browser theme colors -->
     <meta
       name="theme-color"
       content="#fff3d1"
       media="(prefers-color-scheme: light)"
     />
+
     <meta
       name="theme-color"
       content="#1e130e"
       media="(prefers-color-scheme: dark)"
     />
 
-    <!-- Link previews (LinkedIn, WhatsApp, Slack, Facebook, X) -->
+    <!-- Social sharing metadata -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Swarnavo Ray" />
+
     <meta
       property="og:title"
       content="Swarnavo Ray | Full Stack Developer and QA Automation"
     />
+
     <meta
       property="og:description"
       content="Swarnavo Ray is a full-stack developer and QA automation engineer building MERN stack web apps and AI-powered tools with a focus on software quality."
     />
+
     <meta
       property="og:url"
       content="https://swarnavoray005.github.io/portfolio/"
     />
+
     <meta
       property="og:image"
       content="https://swarnavoray005.github.io/portfolio/assets/og-image.jpg"
     />
+
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+
     <meta
       property="og:image:alt"
       content="Swarnavo Ray, full stack developer and QA automation engineer"
     />
+
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Structured data: tells search engines who this site belongs to -->
+    <!-- Structured data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -116,56 +129,91 @@
       }
     </script>
 
+    <!-- Favicons -->
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
+    <!-- Font and CDN connections -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap"
     />
+
+    <!-- Project module preloading -->
     <link rel="modulepreload" href="js/projects.js" />
     <link rel="modulepreload" href="js/render.js" />
 
-    <!-- Start downloading the project data while the rest of the page loads -->
+    <!-- Project data preloading -->
     <link rel="preload" href="data/items.json" as="fetch" crossorigin />
 
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/animations.css" />
 
+    <!-- GSAP -->
     <script
       src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"
       defer
     ></script>
+
     <script
       src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"
       defer
     ></script>
+
     <script
       src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"
       defer
     ></script>
+
+    <!-- Lenis smooth scrolling -->
     <script
       src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"
       defer
     ></script>
+
+    <!-- EmailJS SDK -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+      defer
+    ></script>
+
+    <!-- Main portfolio scripts -->
     <script src="js/main.js" defer></script>
     <script src="js/theme.js" defer></script>
+
+    <!-- EmailJS configuration -->
+    <!-- Must load before form.js -->
+    <script src="js/config.js" defer></script>
+
+    <!-- Contact form functionality -->
     <script src="js/form.js" defer></script>
+
+    <!-- Motion -->
     <script src="js/motion.js" defer></script>
-    <!-- Keep this AFTER motion.js so the reveal listener exists before the cards arrive -->
+
+    <!-- Project rendering -->
     <script type="module" src="js/projects.js"></script>
   </head>
+
   <body>
+    <!-- Scroll progress -->
     <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Accessibility -->
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <!-- HEADER -->
     <header class="site-header">
-      <a class="logo" href="#home" aria-label="Swarnavo Ray, back to top">SR</a>
+      <a class="logo" href="#home" aria-label="Swarnavo Ray, back to top">
+        SR
+      </a>
 
       <nav id="primary-nav" aria-label="Primary">
         <ul>
@@ -177,6 +225,7 @@
       </nav>
 
       <div class="header-actions">
+        <!-- Theme toggle -->
         <button
           class="theme-toggle"
           type="button"
@@ -185,15 +234,18 @@
         >
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
+
             <path
-              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41-1.41"
             />
           </svg>
+
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
           </svg>
         </button>
 
+        <!-- Mobile menu -->
         <button
           class="menu-toggle"
           type="button"
@@ -207,16 +259,20 @@
     </header>
 
     <main id="main">
-      <!-- HERO SECTION -->
+      <!-- ======================================
+           HERO SECTION
+      ======================================= -->
       <section id="home" class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <h1 id="hero-title">Swarnavo Ray</h1>
+
           <p
             class="hero-role"
             data-roles="QA Automation Engineer|MERN Stack Developer|AI-Powered Web Apps"
           >
             Full Stack Developer | QA Automation
           </p>
+
           <p class="hero-lead">
             I build full-stack web applications and AI-powered solutions, with a
             focus on modern web technologies, software quality, and creating
@@ -263,10 +319,13 @@
         </div>
       </section>
 
-      <!-- PROJECTS SECTION (built from data/items.json by js/projects.js) -->
+      <!-- ======================================
+           PROJECTS SECTION
+      ======================================= -->
       <section id="work" aria-labelledby="work-title">
         <div class="section-head">
           <h2 id="work-title">Selected Work</h2>
+
           <p>
             A collection of full-stack applications and AI-powered projects
             showcasing my interests in software development, problem-solving,
@@ -277,14 +336,15 @@
         <p id="project-status" class="status" role="status">
           Loading projects…
         </p>
+
         <noscript>
           <p class="status">
             The project list needs JavaScript. You can see my work on
-            <a href="https://github.com/SwarnavoRay005">my GitHub profile</a>.
+            <a href="https://github.com/SwarnavoRay005"> my GitHub profile </a>.
           </p>
         </noscript>
 
-        <!-- Hidden until the data has loaded, so nobody sees controls that do nothing -->
+        <!-- Project controls -->
         <div id="project-tools" class="project-tools" hidden>
           <div
             id="project-filters"
@@ -294,9 +354,10 @@
           ></div>
 
           <div class="search" role="search">
-            <label for="project-search" class="visually-hidden"
-              >Search projects</label
-            >
+            <label for="project-search" class="visually-hidden">
+              Search projects
+            </label>
+
             <input
               id="project-search"
               type="search"
@@ -313,20 +374,25 @@
           aria-live="polite"
         ></p>
 
+        <!-- Empty state -->
         <div id="project-empty" class="empty" hidden>
           <p>
             No projects match your search. Try another word, or clear the
             filters.
           </p>
+
           <button type="button" class="btn btn--ghost" id="project-clear">
             Clear filters
           </button>
         </div>
 
+        <!-- Projects rendered dynamically -->
         <ul class="project-grid" id="project-grid" aria-busy="true"></ul>
       </section>
 
-      <!-- ABOUT SECTION -->
+      <!-- ======================================
+           ABOUT SECTION
+      ======================================= -->
       <section id="about" aria-labelledby="about-title">
         <div class="section-head">
           <h2 id="about-title">About Me</h2>
@@ -351,6 +417,7 @@
 
           <div class="about-skills">
             <h3>Technical Skills</h3>
+
             <ul class="chips">
               <li>C, C++, Java, JavaScript</li>
               <li>HTML5, CSS3, React.js</li>
@@ -366,7 +433,9 @@
         </div>
       </section>
 
-      <!-- EXPERIENCE SECTION -->
+      <!-- ======================================
+           EXPERIENCE SECTION
+      ======================================= -->
       <section id="experience" aria-labelledby="experience-title">
         <div class="section-head">
           <h2 id="experience-title">Experience &amp; Education</h2>
@@ -375,9 +444,12 @@
         <ol class="timeline">
           <li>
             <h3>Associate Analyst – Deloitte</h3>
+
             <p class="meta">
-              <time datetime="2026-07">July 2026</time> to Present
+              <time datetime="2026-07">July 2026</time>
+              to Present
             </p>
+
             <p>
               Working in QA Automation and Software Testing, with exposure to
               software quality engineering, testing methodologies, and
@@ -387,10 +459,13 @@
 
           <li>
             <h3>Web Development Intern – Euphoria GenX</h3>
+
             <p class="meta">
-              <time datetime="2025-05">May 2025</time> to
+              <time datetime="2025-05">May 2025</time>
+              to
               <time datetime="2025-07">July 2025</time>
             </p>
+
             <p>
               Gained hands-on experience in full-stack web development using
               React.js, Node.js, Express.js, and MongoDB.
@@ -399,10 +474,13 @@
 
           <li>
             <h3>Bachelor of Computer Applications – IEM, Kolkata</h3>
+
             <p class="meta">
-              <time datetime="2023">2023</time> to
+              <time datetime="2023">2023</time>
+              to
               <time datetime="2026">2026</time>
             </p>
+
             <p>
               Graduated with a CGPA of 9.40/10. Recipient of the Mrs. Maya
               Chakrabarti Award for Academic Excellence 2026.
@@ -411,10 +489,13 @@
         </ol>
       </section>
 
-      <!-- CONTACT SECTION -->
+      <!-- ======================================
+           CONTACT SECTION
+      ======================================= -->
       <section id="contact" aria-labelledby="contact-title">
         <div class="section-head">
           <h2 id="contact-title">Let's Connect</h2>
+
           <p>
             I'm always interested in connecting with fellow developers,
             exploring new technologies, and discussing opportunities in software
@@ -423,11 +504,13 @@
         </div>
 
         <div class="contact-grid">
+          <!-- Contact information -->
           <div class="contact-info">
             <p>The quickest way to reach me is email.</p>
-            <a class="email-link" href="mailto:swarnavoray05@gmail.com"
-              >swarnavoray05@gmail.com</a
-            >
+
+            <a class="email-link" href="mailto:swarnavoray05@gmail.com">
+              swarnavoray05@gmail.com
+            </a>
 
             <ul class="social" aria-label="Social profiles">
               <li>
@@ -436,76 +519,222 @@
                   href="https://github.com/SwarnavoRay005"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >GitHub</a
                 >
+                  GitHub
+                </a>
               </li>
+
               <li>
                 <a
                   class="btn btn--ghost"
                   href="https://www.linkedin.com/in/swarnavo005/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >LinkedIn</a
                 >
+                  LinkedIn
+                </a>
               </li>
             </ul>
           </div>
 
-          <form class="form">
+          <!-- Contact form -->
+          <form class="form" id="contact-form" novalidate autocomplete="on">
+            <!-- Name -->
             <div class="field">
               <label for="name">Your name</label>
+
               <input
                 id="name"
-                name="name"
+                name="from_name"
                 type="text"
+                placeholder="John Doe"
                 autocomplete="name"
+                minlength="2"
+                maxlength="80"
                 required
+                aria-describedby="name-error"
               />
+
+              <small
+                class="field-error"
+                id="name-error"
+                aria-live="polite"
+              ></small>
             </div>
 
+            <!-- Email -->
             <div class="field">
               <label for="email">Your email</label>
+
               <input
                 id="email"
-                name="email"
+                name="from_email"
                 type="email"
+                placeholder="john@example.com"
                 autocomplete="email"
+                maxlength="254"
                 required
+                aria-describedby="email-error"
               />
+
+              <small
+                class="field-error"
+                id="email-error"
+                aria-live="polite"
+              ></small>
             </div>
 
+            <!-- Message -->
             <div class="field">
-              <label for="message">Message</label>
+              <label for="message">Your message</label>
+
               <textarea
                 id="message"
                 name="message"
                 rows="5"
+                placeholder="Tell me a little about what you'd like to discuss..."
+                minlength="10"
+                maxlength="3000"
                 required
+                aria-describedby="message-error"
                 data-lenis-prevent
               ></textarea>
+
+              <small
+                class="field-error"
+                id="message-error"
+                aria-live="polite"
+              ></small>
             </div>
 
-            <button class="btn btn--primary" type="submit">Send message</button>
+            <!-- Honeypot spam protection -->
+            <div class="form-trap" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+
+              <input
+                type="text"
+                id="website"
+                name="website"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+
+            <!-- Submit button -->
+            <button
+              class="btn btn--primary form-submit"
+              id="submit-btn"
+              type="submit"
+            >
+              <span class="btn-text">Send message</span>
+
+              <span class="btn-loader" aria-hidden="true"></span>
+
+              <svg
+                class="btn-check"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                aria-hidden="true"
+              >
+                <path d="m5 12 4 4L19 6" />
+              </svg>
+
+              <svg
+                class="btn-arrow"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </button>
+
+            <!-- Privacy note -->
+            <p class="form-footnote">
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              <span
+                >Your details are kept private and used only to respond to your
+                message.</span
+              >
+            </p>
           </form>
+        </div>
+
+        <!--
+          Global notification container.
+          Intentionally hidden on initial page load.
+          form.js adds toast-visible when a notification is needed.
+        -->
+        <div
+          id="form-toast"
+          class="form-toast"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <span class="toast-icon" aria-hidden="true"></span>
+
+          <div class="toast-content">
+            <strong class="toast-title"></strong>
+            <p class="toast-message"></p>
+          </div>
+
+          <button
+            type="button"
+            class="toast-close"
+            aria-label="Dismiss notification"
+          >
+            &times;
+          </button>
         </div>
       </section>
     </main>
 
-    <!-- FOOTER -->
+    <!-- ======================================
+         FOOTER
+    ======================================= -->
     <footer class="site-footer">
       <p>&copy; 2026 Swarnavo Ray. Designed and coded by me.</p>
-      <p><a href="#home">Back to top</a></p>
+
+      <p>
+        <a href="#home">Back to top</a>
+      </p>
     </footer>
 
-    <!-- TEMPLATES (never displayed; js/projects.js copies this once per project) -->
+    <!-- ======================================
+         PROJECT TEMPLATE
+    ======================================= -->
     <template id="project-template">
       <li>
         <article class="card">
           <img width="1200" height="750" loading="lazy" alt="" />
+
           <div class="card-body">
             <h3></h3>
+
             <p class="card-summary"></p>
+
             <ul class="chips" aria-label="Tools used"></ul>
+
             <div class="card-links"></div>
           </div>
         </article>
