@@ -6,23 +6,23 @@
 
     <!-- Early theme and animation setup -->
     <script>
-      document.documentElement.classList.add("js");
+      document.documentElement.classList.add('js');
 
       // Apply saved theme before page paint
       try {
-        var saved = localStorage.getItem("theme");
+        var saved = localStorage.getItem('theme');
 
-        if (saved === "light" || saved === "dark") {
-          document.documentElement.setAttribute("data-theme", saved);
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
         }
       } catch (e) {}
 
       // Hero intro fallback
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.documentElement.classList.add("hero-intro");
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('hero-intro');
 
         setTimeout(function () {
-          document.documentElement.classList.remove("hero-intro");
+          document.documentElement.classList.remove('hero-intro');
         }, 2500);
       }
     </script>
@@ -37,44 +37,27 @@
 
     <meta name="author" content="Swarnavo Ray" />
 
-    <link rel="canonical" href="https://swarnavoray005.github.io/portfolio/" />
+    <link rel="canonical" href="https://swarnavo-ray.vercel.app/" />
 
     <!-- Browser theme colors -->
-    <meta
-      name="theme-color"
-      content="#fff3d1"
-      media="(prefers-color-scheme: light)"
-    />
+    <meta name="theme-color" content="#fff3d1" media="(prefers-color-scheme: light)" />
 
-    <meta
-      name="theme-color"
-      content="#1e130e"
-      media="(prefers-color-scheme: dark)"
-    />
+    <meta name="theme-color" content="#1e130e" media="(prefers-color-scheme: dark)" />
 
     <!-- Social sharing metadata -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Swarnavo Ray" />
 
-    <meta
-      property="og:title"
-      content="Swarnavo Ray | Full Stack Developer and QA Automation"
-    />
+    <meta property="og:title" content="Swarnavo Ray | Full Stack Developer and QA Automation" />
 
     <meta
       property="og:description"
       content="Swarnavo Ray is a full-stack developer and QA automation engineer building MERN stack web apps and AI-powered tools with a focus on software quality."
     />
 
-    <meta
-      property="og:url"
-      content="https://swarnavoray005.github.io/portfolio/"
-    />
+    <meta property="og:url" content="https://swarnavo-ray.vercel.app/" />
 
-    <meta
-      property="og:image"
-      content="https://swarnavoray005.github.io/portfolio/assets/og-image.jpg"
-    />
+    <meta property="og:image" content="https://swarnavo-ray.vercel.app/assets/og-image.jpg" />
 
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -93,10 +76,10 @@
         "@graph": [
           {
             "@type": "Person",
-            "@id": "https://swarnavoray005.github.io/portfolio/#person",
+            "@id": "https://swarnavo-ray.vercel.app/#person",
             "name": "Swarnavo Ray",
-            "url": "https://swarnavoray005.github.io/portfolio/",
-            "image": "https://swarnavoray005.github.io/portfolio/assets/images/profile-840.webp",
+            "url": "https://swarnavo-ray.vercel.app/",
+            "image": "https://swarnavo-ray.vercel.app/assets/images/profile-840.webp",
             "jobTitle": "Full Stack Developer and QA Automation Engineer",
             "description": "Full-stack developer and QA automation engineer who builds MERN stack web apps and AI-powered tools.",
             "alumniOf": {
@@ -118,11 +101,11 @@
           },
           {
             "@type": "WebSite",
-            "@id": "https://swarnavoray005.github.io/portfolio/#website",
-            "url": "https://swarnavoray005.github.io/portfolio/",
+            "@id": "https://swarnavo-ray.vercel.app/#website",
+            "url": "https://swarnavo-ray.vercel.app/",
             "name": "Swarnavo Ray",
             "publisher": {
-              "@id": "https://swarnavoray005.github.io/portfolio/#person"
+              "@id": "https://swarnavo-ray.vercel.app/#person"
             }
           }
         ]
@@ -157,26 +140,14 @@
     <link rel="stylesheet" href="css/animations.css" />
 
     <!-- GSAP -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"
-      defer
-    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
 
-    <script
-      src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"
-      defer
-    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
 
-    <script
-      src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"
-      defer
-    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" defer></script>
 
     <!-- Lenis smooth scrolling -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"
-      defer
-    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
 
     <!-- EmailJS SDK -->
     <script
@@ -211,9 +182,7 @@
 
     <!-- HEADER -->
     <header class="site-header">
-      <a class="logo" href="#home" aria-label="Swarnavo Ray, back to top">
-        SR
-      </a>
+      <a class="logo" href="#home" aria-label="Swarnavo Ray, back to top"> SR </a>
 
       <nav id="primary-nav" aria-label="Primary">
         <ul>
@@ -226,12 +195,7 @@
 
       <div class="header-actions">
         <!-- Theme toggle -->
-        <button
-          class="theme-toggle"
-          type="button"
-          aria-pressed="false"
-          aria-label="Dark mode"
-        >
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode">
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
 
@@ -274,9 +238,8 @@
           </p>
 
           <p class="hero-lead">
-            I build full-stack web applications and AI-powered solutions, with a
-            focus on modern web technologies, software quality, and creating
-            reliable digital experiences.
+            I build full-stack web applications and AI-powered solutions, with a focus on modern web
+            technologies, software quality, and creating reliable digital experiences.
           </p>
 
           <div class="hero-actions">
@@ -327,15 +290,12 @@
           <h2 id="work-title">Selected Work</h2>
 
           <p>
-            A collection of full-stack applications and AI-powered projects
-            showcasing my interests in software development, problem-solving,
-            and emerging technologies.
+            A collection of full-stack applications and AI-powered projects showcasing my interests
+            in software development, problem-solving, and emerging technologies.
           </p>
         </div>
 
-        <p id="project-status" class="status" role="status">
-          Loading projects…
-        </p>
+        <p id="project-status" class="status" role="status">Loading projects…</p>
 
         <noscript>
           <p class="status">
@@ -354,9 +314,7 @@
           ></div>
 
           <div class="search" role="search">
-            <label for="project-search" class="visually-hidden">
-              Search projects
-            </label>
+            <label for="project-search" class="visually-hidden"> Search projects </label>
 
             <input
               id="project-search"
@@ -367,23 +325,13 @@
           </div>
         </div>
 
-        <p
-          id="project-count"
-          class="results-count"
-          role="status"
-          aria-live="polite"
-        ></p>
+        <p id="project-count" class="results-count" role="status" aria-live="polite"></p>
 
         <!-- Empty state -->
         <div id="project-empty" class="empty" hidden>
-          <p>
-            No projects match your search. Try another word, or clear the
-            filters.
-          </p>
+          <p>No projects match your search. Try another word, or clear the filters.</p>
 
-          <button type="button" class="btn btn--ghost" id="project-clear">
-            Clear filters
-          </button>
+          <button type="button" class="btn btn--ghost" id="project-clear">Clear filters</button>
         </div>
 
         <!-- Projects rendered dynamically -->
@@ -401,17 +349,15 @@
         <div class="about-grid">
           <div class="prose">
             <p>
-              I'm Swarnavo Ray, an Associate Analyst at Deloitte in QA
-              Automation and Software Testing. I have a strong interest in
-              full-stack development, particularly the MERN stack, and enjoy
-              building scalable web applications and AI-powered solutions.
+              I'm Swarnavo Ray, an Associate Analyst at Deloitte in QA Automation and Software
+              Testing. I have a strong interest in full-stack development, particularly the MERN
+              stack, and enjoy building scalable web applications and AI-powered solutions.
             </p>
 
             <p>
-              My technical interests span software development, automation,
-              artificial intelligence, and problem-solving. I enjoy continuously
-              learning new technologies and building practical solutions.
-              Currently based in Bengaluru, India.
+              My technical interests span software development, automation, artificial intelligence,
+              and problem-solving. I enjoy continuously learning new technologies and building
+              practical solutions. Currently based in Bengaluru, India.
             </p>
           </div>
 
@@ -451,9 +397,8 @@
             </p>
 
             <p>
-              Working in QA Automation and Software Testing, with exposure to
-              software quality engineering, testing methodologies, and
-              automation technologies.
+              Working in QA Automation and Software Testing, with exposure to software quality
+              engineering, testing methodologies, and automation technologies.
             </p>
           </li>
 
@@ -467,8 +412,8 @@
             </p>
 
             <p>
-              Gained hands-on experience in full-stack web development using
-              React.js, Node.js, Express.js, and MongoDB.
+              Gained hands-on experience in full-stack web development using React.js, Node.js,
+              Express.js, and MongoDB.
             </p>
           </li>
 
@@ -482,8 +427,8 @@
             </p>
 
             <p>
-              Graduated with a CGPA of 9.40/10. Recipient of the Mrs. Maya
-              Chakrabarti Award for Academic Excellence 2026.
+              Graduated with a CGPA of 9.40/10. Recipient of the Mrs. Maya Chakrabarti Award for
+              Academic Excellence 2026.
             </p>
           </li>
         </ol>
@@ -497,9 +442,8 @@
           <h2 id="contact-title">Let's Connect</h2>
 
           <p>
-            I'm always interested in connecting with fellow developers,
-            exploring new technologies, and discussing opportunities in software
-            development and engineering.
+            I'm always interested in connecting with fellow developers, exploring new technologies,
+            and discussing opportunities in software development and engineering.
           </p>
         </div>
 
@@ -555,11 +499,7 @@
                 aria-describedby="name-error"
               />
 
-              <small
-                class="field-error"
-                id="name-error"
-                aria-live="polite"
-              ></small>
+              <small class="field-error" id="name-error" aria-live="polite"></small>
             </div>
 
             <!-- Email -->
@@ -577,11 +517,7 @@
                 aria-describedby="email-error"
               />
 
-              <small
-                class="field-error"
-                id="email-error"
-                aria-live="polite"
-              ></small>
+              <small class="field-error" id="email-error" aria-live="polite"></small>
             </div>
 
             <!-- Message -->
@@ -600,32 +536,18 @@
                 data-lenis-prevent
               ></textarea>
 
-              <small
-                class="field-error"
-                id="message-error"
-                aria-live="polite"
-              ></small>
+              <small class="field-error" id="message-error" aria-live="polite"></small>
             </div>
 
             <!-- Honeypot spam protection -->
             <div class="form-trap" aria-hidden="true">
               <label for="website">Leave this field empty</label>
 
-              <input
-                type="text"
-                id="website"
-                name="website"
-                tabindex="-1"
-                autocomplete="off"
-              />
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
             </div>
 
             <!-- Submit button -->
-            <button
-              class="btn btn--primary form-submit"
-              id="submit-btn"
-              type="submit"
-            >
+            <button class="btn btn--primary form-submit" id="submit-btn" type="submit">
               <span class="btn-text">Send message</span>
 
               <span class="btn-loader" aria-hidden="true"></span>
@@ -671,10 +593,7 @@
                 <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
                 <path d="m9 12 2 2 4-4" />
               </svg>
-              <span
-                >Your details are kept private and used only to respond to your
-                message.</span
-              >
+              <span>Your details are kept private and used only to respond to your message.</span>
             </p>
           </form>
         </div>
@@ -684,13 +603,7 @@
           Intentionally hidden on initial page load.
           form.js adds toast-visible when a notification is needed.
         -->
-        <div
-          id="form-toast"
-          class="form-toast"
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-        >
+        <div id="form-toast" class="form-toast" role="status" aria-live="polite" aria-atomic="true">
           <span class="toast-icon" aria-hidden="true"></span>
 
           <div class="toast-content">
@@ -698,11 +611,7 @@
             <p class="toast-message"></p>
           </div>
 
-          <button
-            type="button"
-            class="toast-close"
-            aria-label="Dismiss notification"
-          >
+          <button type="button" class="toast-close" aria-label="Dismiss notification">
             &times;
           </button>
         </div>
