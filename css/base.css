@@ -1,0 +1,179 @@
+/* ========== DESIGN TOKENS ========== */
+:root {
+  /* Color: light theme (marigold and oxblood) */
+  --bg: #fff3d1; /* warm butter page background */
+  --surface: #fffaeb; /* cards */
+  --text: #2a1710; /* deep espresso brown */
+  --muted: #6b4f42; /* secondary text */
+  --accent: #8c1c2c; /* oxblood: buttons, links, focus */
+  --accent-contrast: #fff3d1; /* text placed on top of --accent */
+  --pop: #f2a900; /* marigold: shapes and decoration only, never text */
+  --line: rgba(42, 23, 16, 0.18);
+  color-scheme: light;
+
+  /* Typography */
+  --font-display: "Bricolage Grotesque", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+
+  /* Fluid type scale (min, preferred, max) */
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.92rem);
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  --step-1: clamp(1.25rem, 1.1rem + 0.7vw, 1.65rem);
+  --step-2: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem);
+  --step-3: clamp(2.1rem, 1.5rem + 2.8vw, 3.8rem);
+  --step-4: clamp(2.75rem, 1.6rem + 5vw, 6rem);
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --space-7: 7rem;
+
+  /* Shape and depth */
+  --radius-s: 8px;
+  --radius-m: 16px;
+  --radius-l: 28px;
+  --shadow: 0 10px 30px rgba(42, 23, 16, 0.12);
+
+  /* Motion (used from Day 8) */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-med: 400ms;
+  --dur-slow: 900ms;
+
+  /* Layout */
+  --max-width: 1200px;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}
+
+/* Dark theme: warm espresso. The toggle is wired on Day 11. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1e130e;
+    --surface: #2b1b14;
+    --text: #fbebd3;
+    --muted: #c9ad92;
+    --accent: #f2a900; /* marigold becomes the accent in dark mode */
+    --accent-contrast: #1e130e;
+    --pop: #e8604c; /* warm coral for decoration */
+    --line: rgba(251, 235, 211, 0.18);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1e130e;
+  --surface: #2b1b14;
+  --text: #fbebd3;
+  --muted: #c9ad92;
+  --accent: #f2a900;
+  --accent-contrast: #1e130e;
+  --pop: #e8604c;
+  --line: rgba(251, 235, 211, 0.18);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+/* ========== RESET ========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--step-0) / 1.65 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+h1 {
+  font-size: var(--step-4);
+}
+h2 {
+  font-size: var(--step-3);
+}
+h3 {
+  font-size: var(--step-1);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ========== CUSTOM SCROLLBAR ========== */
+
+:root {
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) var(--bg);
+}
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border: 2px solid var(--bg);
+  border-radius: 999px;
+  transition: background 200ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--bg);
+}

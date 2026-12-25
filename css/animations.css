@@ -1,0 +1,146 @@
+/* ========== SCROLL PROGRESS BAR ========== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 60; /* above the sticky header (50) */
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* ========== REVEAL ON SCROLL ========== */
+/* The .reveal class is added by motion.js, never written in the HTML */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* Printed pages should never contain hidden content */
+@media print {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ========== ROLE ROTATOR ========== */
+.role-stack {
+  display: inline-grid;
+}
+.role-stack > span {
+  grid-area: 1 / 1; /* every item shares one cell, so the box never resizes */
+  opacity: 0;
+  transform: translateY(0.5em);
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 500ms var(--ease-out);
+}
+.role-stack > .is-active {
+  opacity: 1;
+  transform: none;
+}
+.role-stack > .is-leaving {
+  opacity: 0;
+  transform: translateY(-0.5em);
+}
+
+/* ========== HOVER AND PRESS STATES ========== */
+.btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.card img {
+  transition: transform 900ms var(--ease-out);
+}
+
+.link-quiet {
+  transition:
+    text-decoration-thickness var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+/* Only on devices that can really hover, so phones never get stuck states */
+@media (hover: hover) {
+  .card:hover img {
+    transform: scale(1.04);
+  }
+  .link-quiet:hover {
+    text-decoration-thickness: 6px;
+  }
+}
+
+/* Sections receive focus after a jump link; they don't need an outline */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* ========== LENIS (smooth scroll) ========== */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important; /* avoids fighting the browser's own smooth scroll */
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ========== HERO INTRO ========== */
+/* Hidden only while the head script's "hero-intro" class is present.
+   The class is removed when the animation starts, or after 2.5 seconds at most. */
+.hero-intro .hero-copy > * {
+  visibility: hidden;
+}
+
+/* SplitText's pieces must be inline-block, or transforms won't apply to them */
+.split-word,
+.split-char {
+  display: inline-block;
+}
+
+/* The photo animates in with CSS, so it never waits for JavaScript */
+.hero-photo img {
+  animation: photo-in 900ms var(--ease-out) both;
+}
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+/* ========== WINDOWS HIGH CONTRAST (forced colors) ========== */
+@media (forced-colors: active) {
+  .menu-icon,
+  .menu-icon::before,
+  .menu-icon::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .filter[aria-pressed="true"] {
+    border-width: 4px;
+    text-decoration: underline;
+  }
+  .scroll-progress {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "smart-note-manager",
+    "title": "Smart Note Manager",
+    "shortName": "Smart Note Manager",
+    "summary": "An AI-powered note management platform that converts PDFs, YouTube videos, audio recordings, and text into structured notes, summaries, and actionable insights.",
+    "image": "assets/images/smart-note-manager",
+    "imageAlt": "Screenshot of the Smart Note Manager application",
+    "categories": ["Full-stack", "AI/ML"],
+    "tags": ["React.js", "Node.js", "Express.js", "MongoDB", "Groq API"],
+    "links": [
+      {
+        "label": "Source code",
+        "href": "https://github.com/SwarnavoRay005/Smart-Note-Manager"
+      }
+    ]
+  },
+  {
+    "id": "rezfit",
+    "title": "RezFit – AI Resume Analyzer",
+    "shortName": "RezFit",
+    "summary": "An AI-powered resume analyzer that evaluates job compatibility, identifies skill gaps, generates personalized cover letters, and provides interview preparation.",
+    "image": "assets/images/rezfit",
+    "imageAlt": "Screenshot of the RezFit AI resume analyzer",
+    "categories": ["Full-stack", "AI/ML"],
+    "tags": ["React.js", "Node.js", "Express.js", "MongoDB", "Groq API"],
+    "links": [
+      {
+        "label": "Source code",
+        "href": "https://github.com/SwarnavoRay005/RezFit"
+      }
+    ]
+  },
+  {
+    "id": "fintrack",
+    "title": "FinTrack – Personal Finance Management",
+    "shortName": "FinTrack",
+    "summary": "A full-stack finance management application featuring expense tracking, budgeting, savings goals, financial analytics, and automated recurring transactions.",
+    "image": "assets/images/fintrack",
+    "imageAlt": "Screenshot of the FinTrack personal finance dashboard",
+    "categories": ["Full-stack"],
+    "tags": ["React.js", "Node.js", "Express.js", "MongoDB", "JWT"],
+    "links": [
+      {
+        "label": "Source code",
+        "href": "https://github.com/SwarnavoRay005/FinTrack"
+      }
+    ]
+  },
+  {
+    "id": "smart-crop-advisor",
+    "title": "Smart Crop Advisor – AI-Powered Crop & Fertilizer Recommendation",
+    "shortName": "Smart Crop Advisor",
+    "summary": "A machine learning platform that recommends crops and fertilizers from soil nutrients (N, P, K), pH and live weather data, using a Scikit-learn Decision Tree and the OpenWeather API, with results shown in an interactive React dashboard.",
+    "image": "assets/images/smart-crop-advisor",
+    "imageAlt": "Screenshot of the Smart Crop Advisor dashboard",
+    "categories": ["Full-stack", "AI/ML"],
+    "tags": [
+      "React.js",
+      "Python",
+      "Flask",
+      "Scikit-learn",
+      "Decision Tree",
+      "OpenWeather API",
+      "Pandas",
+      "NumPy"
+    ],
+    "links": [
+      {
+        "label": "Source code",
+        "href": "https://github.com/SwarnavoRay005/Smart-Crop-Advisor"
+      }
+    ]
+  }
+]
